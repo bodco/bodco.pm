@@ -1,15 +1,16 @@
 {
   "name": "bodco.pm",
   "type": "module",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "Bohdan N., personal CV site, served at bodco.pm",
+  "description": "bodco.pm: the bodco front page (Control Tower, Pacenote) by Bohdan N.; CV at /cv/",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build && node scripts/csp.mjs",
     "preview": "astro preview",
     "check:text": "node scripts/check-text.mjs",
-    "cv": "node scripts/build-cv.mjs"
+    "cv": "node scripts/build-cv.mjs",
+    "logo": "python3 scripts/make-logo.py"
   },
   "dependencies": {
     "astro": "5.18.2",

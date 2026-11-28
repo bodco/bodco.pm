@@ -1,0 +1,86 @@
+---
+// The CV, kept apart from the front page: not linked from the site, noindex, not in the sitemap.
+// Share the link (bodco.pm/cv/) with recruiters directly. Facts and PDF/DOCX come from src/data/cv.mjs.
+import Base from '../layouts/Base.astro';
+import Topbar from '../components/Topbar.astro';
+import Wordmark from '../components/Wordmark.astro';
+import { CONTACT, CV, FILES } from '../data/cv.mjs';
+import { SITE } from '../data/site.mjs';
+
+interface Props { lang: 'en' | 'uk' }
+const { lang } = Astro.props;
+const d = CV[lang];
+const f = FILES[lang];
+const t = SITE[lang];
+const L = lang === 'uk'
+  ? { pdf: 'CV · PDF', docx: 'CV · Word', project: 'Проєкт', home: 'bodco.pm' }
+  : { pdf: 'CV · PDF', docx: 'CV · Word', project: 'Project', home: 'bodco.pm' };
+---
+<Base lang={lang} title={`${CONTACT.name} · ${d.title} · CV`} desc={d.summary} path="/cv/" noindex>
+  <Topbar lang={lang} t={t} path="/cv/" />
+  <main id="main" class="cv wrap">
+    <header>
+      <div class="cv__head">
+        <div>
+          <h1 class="cv__name">{CONTACT.name}</h1>
+          <p class="cv__title">{d.title}</p>
+          <p class="cv__meta mono">{d.location}</p>
+        </div>
+        <p class="cv__files">
+          <a class="btn" href={f.pdf} download>{L.pdf}</a>
+          <a class="btn" href={f.docx} download>{L.docx}</a>
+        </p>
+      </div>
+      <p class="cv__contacts mono">
+        <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+        <a href={CONTACT.telegram.url}>Telegram {CONTACT.telegram.handle}</a>
+        <a href={CONTACT.linkedin.url}>LinkedIn {CONTACT.linkedin.handle}</a>
+        <a href={CONTACT.github.url}>{CONTACT.github.handle}</a>
+      </p>
+    </header>
+
+    <section class="cv__sec"><h2>{d.h.summary}</h2><p class="cv__summary">{d.summary}</p></section>
+
+    <section class="cv__sec">
+      <h2>{d.h.experience}</h2>
+      {d.roles.map((r: any) => (
+        <article class="role">
+          <p class="role__when">{r.start} - {r.end}<br />{r.where}</p>
+          <div>
+            <h3 class="role__title">{r.title}</h3>
+            <p class="role__co">{r.company}</p>
+            <p class="role__lead">{r.lead}</p>
+            {r.groups.map((g: any) => (
+              <div class="role__group"><h4>{g.name}</h4><ul>{g.items.map((i: string) => <li>{i}</li>)}</ul></div>
+            ))}
+            <ul class="tags">{r.tags.map((tg: string) => <li>{tg}</li>)}</ul>
+          </div>
+        </article>
+      ))}
+    </section>
+
+    <section class="cv__sec">
+      <h2>{d.h.projects}</h2>
+      <article class="role">
+        <p class="role__when">{d.project.meta}</p>
+        <div><h3 class="role__title">{d.project.name}</h3><p class="role__lead">{d.project.text}</p><p class="cv__meta mono">{d.project.links}</p></div>
+      </article>
+    </section>
+
+    <section class="cv__sec">
+      <h2>{d.h.skills}</h2>
+      <dl class="skillrows">{d.skills.map((s: any) => <div><dt>{s.name}</dt><dd>{s.items.join(' · ')}</dd></div>)}</dl>
+    </section>
+
+    <section class="cv__sec cv__cols">
+      <div><h2 class="sec__h" style="font-size:30px">{d.h.education}</h2><ul>{d.education.map((e: any) => <li><b>{e.degree}</b><span>{e.school}</span></li>)}</ul></div>
+      <div><h2 class="sec__h" style="font-size:30px">{d.h.certifications}</h2><ul>{d.certifications.map((c: any) => <li><b>{c.name}</b><span>{c.meta}</span></li>)}</ul></div>
+      <div><h2 class="sec__h" style="font-size:30px">{d.h.languages}</h2><ul>{d.languages.map((l: any) => <li><b>{l.name}</b><span>{l.level}</span></li>)}</ul></div>
+    </section>
+
+    <div class="colophon mono">
+      <a href={lang === 'uk' ? '/uk/' : '/'} aria-label={L.home} style="color:inherit"><Wordmark class="colophon__mark" /></a>
+      <span>{t.copy}</span>
+    </div>
+  </main>
+</Base>

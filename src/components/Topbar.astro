@@ -1,0 +1,19 @@
+---
+interface Props { lang: 'en' | 'uk'; t: any; path: string }
+const { lang, t, path } = Astro.props;
+const enHref = path;
+const ukHref = `/uk${path}`;
+---
+<a class="skip" href="#main">{t.skip}</a>
+<div class="topbar wrap">
+  <p class="topbar__date mono">{t.dateline.map((d: string, i: number) => <>{i > 0 && <span class="sep" aria-hidden="true">·</span>}<span>{d}</span></>)}</p>
+  <div class="topbar__tools">
+    <nav class="lang mono" aria-label={t.lang}>
+      <a href={enHref} hreflang="en" aria-current={lang === 'en' ? 'true' : undefined}>EN</a>
+      <a href={ukHref} hreflang="uk" aria-current={lang === 'uk' ? 'true' : undefined}>UK</a>
+    </nav>
+    <button class="theme mono" type="button" data-theme-btn data-names={JSON.stringify(t.themeNames)} aria-label={t.theme}>
+      <span class="theme__dot" aria-hidden="true"></span><span data-theme-name>{t.themeNames.auto}</span>
+    </button>
+  </div>
+</div>

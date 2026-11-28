@@ -1,0 +1,11 @@
+---
+// The bodco wordmark, outlined from Inter Tight Black (scripts/make-logo.py).
+// Letters follow the text colour, the square full stop follows --accent.
+import W from './wordmark-paths.json';
+interface Props { class?: string; label?: string }
+const { class: cls = '', label = 'bodco' } = Astro.props;
+---
+<svg class={`wordmark ${cls}`} viewBox={W.viewBox} role="img" aria-label={label} xmlns="http://www.w3.org/2000/svg">
+  <path fill="currentColor" d={W.d} />
+  <rect class="wordmark__stop" x={W.sq.x} y={W.sq.y} width={W.sq.s} height={W.sq.s} />
+</svg>

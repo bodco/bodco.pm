@@ -1,5 +1,13 @@
 ---
-// import Base from '../layouts/Base.astro';   // 2026-10-27: the full 404 page is paused with the placeholder
-import Stub from '../views/Stub.astro';
+import Base from '../layouts/Base.astro';
+import Wordmark from '../components/Wordmark.astro';
 ---
-<Stub lang="en" />
+<Base lang="en" title="Not found · bodco" desc="This page is not in the paper." path="/404/" noindex>
+  <main id="main" class="wrap" style="padding-top:64px;padding-bottom:96px;display:flex;flex-direction:column;gap:24px;max-width:760px">
+    <a href="/" class="masthead__logo" aria-label="bodco" style="width:220px"><Wordmark /></a>
+    <p class="kicker">Error 404</p>
+    <h1 class="lead__h">Not in this issue.</h1>
+    <p class="lead__p">The page you asked for is not here. Start from the front page.</p>
+    <p><a class="btn" href="/">Front page</a></p>
+  </main>
+</Base>

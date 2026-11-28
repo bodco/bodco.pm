@@ -1,7 +1,7 @@
 // Builds the downloadable CV files from src/data/cv.mjs:
 //   public/cv/*.pdf   single-column ATS PDF (rendered by Chromium via playwright-core)
 //   public/cv/*.docx  single-column ATS Word file (docx)
-//   public/og.png, public/apple-touch-icon.png
+//   (og.png and apple-touch-icon.png: scripts/make-images.py)
 // Run locally after any change to src/data/cv.mjs:  npm run cv
 // The generated files are committed, so CI never needs a browser.
 import { writeFileSync, mkdirSync, existsSync, readFileSync } from 'node:fs';
@@ -127,19 +127,6 @@ function cvDocx(lang) {
   });
 }
 
-// ---------- OG + touch icon ----------
-const plexSans = (w) => `url(data:font/woff2;base64,${font(w)})`;
-const ogHtml = `<!doctype html><html><head><style>
-@font-face{font-family:P;font-weight:700;src:${plexSans(700)}}
-@font-face{font-family:P;font-weight:400;src:${plexSans(400)}}
-@font-face{font-family:M;src:url(data:font/woff2;base64,${readFileSync('node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2').toString('base64')})}
-body{margin:0;width:1200px;height:630px;background:#0e1014;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:80px 80px;border-left:14px solid #E8492F;box-sizing:border-box;color:#ecedef;font-family:P;padding:96px 88px;position:relative}
-.m{width:72px;height:72px}
-h1{font-size:104px;margin:40px 0 8px;letter-spacing:-.035em;line-height:1}
-.r{font-family:M;font-size:26px;letter-spacing:.2em;color:#E8492F;text-transform:uppercase}
-.l{position:absolute;left:88px;bottom:72px;font-family:M;font-size:20px;letter-spacing:.16em;color:#b5bac2;text-transform:uppercase}
-</style></head><body>${readFileSync('public/favicon.svg', 'utf8').replace('<svg ', '<svg class="m" ')}<h1>Bohdan N.</h1><div class="r">Senior Project Manager</div><div class="l">Fintech · Payments · 50,000+ users · PM Control Tower</div></body></html>`;
-
 const browser = await chromium.launch({ executablePath: EXEC });
 const page = await browser.newPage();
 for (const lang of ['en', 'uk']) {
@@ -149,12 +136,4 @@ for (const lang of ['en', 'uk']) {
   writeFileSync(`public${FILES[lang].docx}`, await Packer.toBuffer(cvDocx(lang)));
   console.log(`cv: ${lang} pdf + docx`);
 }
-await page.setViewportSize({ width: 1200, height: 630 });
-await page.setContent(ogHtml, { waitUntil: 'load' });
-await page.evaluate(() => document.fonts.ready);
-await page.screenshot({ path: 'public/og.png' });
-await page.setViewportSize({ width: 180, height: 180 });
-await page.setContent(`<body style="margin:0">${readFileSync('public/favicon.svg', 'utf8').replace('<svg ', '<svg width="180" height="180" ')}</body>`);
-await page.screenshot({ path: 'public/apple-touch-icon.png' });
 await browser.close();
-console.log('og.png + apple-touch-icon.png');

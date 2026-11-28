@@ -1,0 +1,73 @@
+/* Broadsheet theme tokens, taken from Pacenote (tower.bodco.pm/src/styles/pacenote-theme.css,
+   generated from Pacenote research/redesign-src). Same values, shorter names.
+   data-theme="auto|light|dark" on <html>. */
+
+@font-face { font-family: 'Inter Tight'; font-weight: 400; font-display: swap; src: url('/fonts/InterTight-Regular.woff2') format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-weight: 600; font-display: swap; src: url('/fonts/InterTight-SemiBold.woff2') format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-weight: 700; font-display: swap; src: url('/fonts/InterTight-Bold.woff2') format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-weight: 800; font-display: swap; src: url('/fonts/InterTight-ExtraBold.woff2') format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-weight: 900; font-display: swap; src: url('/fonts/InterTight-Black.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; font-weight: 400; font-display: swap; src: url('/fonts/IBMPlexMono-Regular.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; font-weight: 500; font-display: swap; src: url('/fonts/IBMPlexMono-Medium.woff2') format('woff2'); }
+
+:root {
+  --font: 'Inter Tight', -apple-system, system-ui, 'Helvetica Neue', Arial, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+  --track-hero: -0.055em;
+  --track-h: -0.04em;
+  --track-i: -0.02em;
+  --bw: 1.5px;
+}
+
+[data-theme='light'], [data-theme='auto'] {
+  color-scheme: light;
+  --bg: #FFFFFF;
+  --surface-2: #F4F4F6;
+  --ink: #0B0B0C;
+  --ink-2: #46464C;
+  --ink-3: #5C5C63;
+  --rule: #E1E1E5;
+  --rule-strong: #0B0B0C;
+  --accent: #2B2BF0;
+  --on-accent: #FFFFFF;
+  --link: #2323D2;
+  --mark-dot: #0A6CFF;
+  --sel-bg: #0B0B0C;
+  --sel-fg: #FFFFFF;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #18181B;
+  --surface-2: #222226;
+  --ink: #EDEDEF;
+  --ink-2: #BDBDC4;
+  --ink-3: #9C9CA5;
+  --rule: #2F2F35;
+  --rule-strong: #D9D9DE;
+  --accent: #5552FF;
+  --on-accent: #FFFFFF;
+  --link: #ADABFF;
+  --mark-dot: #4D9DFF;
+  --sel-bg: #EDEDEF;
+  --sel-fg: #18181B;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-theme='auto'] {
+    color-scheme: dark;
+    --bg: #18181B;
+    --surface-2: #222226;
+    --ink: #EDEDEF;
+    --ink-2: #BDBDC4;
+    --ink-3: #9C9CA5;
+    --rule: #2F2F35;
+    --rule-strong: #D9D9DE;
+    --accent: #5552FF;
+    --on-accent: #FFFFFF;
+    --link: #ADABFF;
+  --mark-dot: #4D9DFF;
+    --sel-bg: #EDEDEF;
+    --sel-fg: #18181B;
+  }
+}
