@@ -149,8 +149,9 @@ ul, ol { padding: 0; list-style: none; }
 .colophon { margin-top: 64px; padding-top: 14px; border-top: 3px solid var(--rule-strong); display: flex; flex-wrap: wrap; align-items: center;
   gap: 8px 24px; font-size: 12px; color: var(--ink-3); }
 .colophon__mark { width: 84px; color: var(--ink); }
-.colophon span:last-child { margin-left: auto; }
-@media (max-width: 900px) { .foot__grid { grid-template-columns: minmax(0, 1fr); gap: 36px; } .colophon span:last-child { margin-left: 0; } }
+.colophon__cv { margin-left: auto; color: var(--ink-2); text-decoration: none; border-bottom: 1px solid currentColor; }
+.colophon__cv:hover { color: var(--link); }
+@media (max-width: 900px) { .foot__grid { grid-template-columns: minmax(0, 1fr); gap: 36px; } .colophon__cv { margin-left: 0; } }
 
 /* ---------- CV page ---------- */
 .cv { padding-top: 40px; padding-bottom: 72px; }

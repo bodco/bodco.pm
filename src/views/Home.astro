@@ -103,6 +103,7 @@ const n2 = (i: number) => String(i + 1).padStart(2, '0');
       <div class="colophon mono">
         <Wordmark class="colophon__mark" />
         <span>{t.colophon}</span>
+        <a class="colophon__cv" href={lang === 'uk' ? '/uk/cv/' : '/cv/'}>{t.cv}</a>
         <span>{t.copy}</span>
       </div>
     </div>

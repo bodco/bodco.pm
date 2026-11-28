@@ -104,8 +104,8 @@ export const CV = {
     project: {
       name: 'PM Control Tower',
       meta: 'Open source (MIT) · v1.11.1 beta',
-      text: 'Claude plugin and Notion template for project managers: 21 project-agnostic Claude skills, a Notion hub of 11 linked databases and one config file per project. Collects context, preps meetings, drafts reports and tracks risks on daily, weekly and monthly schedules. A human approves every outgoing message. Pacenote, the companion Mac app, gives facts and ready phrases during calls and writes the notes and the follow-up afterwards. Built and used daily on a live client project.',
-      links: 'tower.bodco.pm · github.com/bodco/pm-control-tower · pacenote.bodco.pm',
+      text: 'Claude plugin and Notion template for project managers: 21 project-agnostic Claude skills, a Notion hub of 11 linked databases and one config file per project. Collects context, preps meetings, drafts reports and tracks risks on daily, weekly and monthly schedules. A human approves every outgoing message. Pacenote, the companion call co-pilot (a Mac app and the live-tips Claude skill), gives facts and ready phrases during calls and writes the notes and the follow-up afterwards. Built and used daily on a live client project.',
+      links: 'tower.bodco.pm · github.com/bodco/pm-control-tower · pacenote.bodco.pm · github.com/bodco/live-tips',
     },
     skills: [
       { name: 'Delivery and methodology', items: ['End-to-end delivery', 'Agile', 'Scrum', 'Kanban', 'Waterfall', 'Hybrid', 'Full SDLC', 'Release management', 'Change management', 'Risk management', 'Quality management'] },
@@ -213,8 +213,8 @@ export const CV = {
     project: {
       name: 'PM Control Tower',
       meta: 'Open source (MIT) · v1.11.1 beta',
-      text: 'Claude-плагін і Notion-шаблон для проєктних менеджерів: 21 Claude skill, не прив’язані до проєкту, Notion-хаб з 11 пов’язаних баз і один конфіг-файл на проєкт. Збирає контекст, готує до мітингів, пише чернетки звітів і веде ризики за щоденним, тижневим і місячним розкладом. Кожне вихідне повідомлення погоджує людина. Pacenote, супутній застосунок для Mac, дає факти і готові фрази під час дзвінків, а після них пише нотатки і фоллоу-ап. Створений і щодня працює на живому клієнтському проєкті.',
-      links: 'tower.bodco.pm · github.com/bodco/pm-control-tower · pacenote.bodco.pm',
+      text: 'Claude-плагін і Notion-шаблон для проєктних менеджерів: 21 Claude skill, не прив’язані до проєкту, Notion-хаб з 11 пов’язаних баз і один конфіг-файл на проєкт. Збирає контекст, готує до мітингів, пише чернетки звітів і веде ризики за щоденним, тижневим і місячним розкладом. Кожне вихідне повідомлення погоджує людина. Pacenote, супутній помічник для дзвінків (застосунок для Mac і Claude-скіл live-tips), дає факти і готові фрази під час дзвінків, а після них пише нотатки і фоллоу-ап. Створений і щодня працює на живому клієнтському проєкті.',
+      links: 'tower.bodco.pm · github.com/bodco/pm-control-tower · pacenote.bodco.pm · github.com/bodco/live-tips',
     },
     skills: [
       { name: 'Delivery і методології', items: ['End-to-end delivery', 'Agile', 'Scrum', 'Kanban', 'Waterfall', 'гібридні моделі', 'повний SDLC', 'Release management', 'Change management', 'Risk management', 'Quality management'] },
