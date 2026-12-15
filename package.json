@@ -14,11 +14,11 @@
   },
   "dependencies": {
     "astro": "5.18.2",
-    "@fontsource/ibm-plex-mono": "5.3.0",
-    "@fontsource/ibm-plex-sans": "5.3.0"
+    "@fontsource/ibm-plex-mono": "5.3.2",
+    "@fontsource/ibm-plex-sans": "5.3.1"
   },
   "devDependencies": {
-    "docx": "9.14.0",
+    "docx": "9.16.2",
     "playwright-core": "1.56.1"
   }
 }
